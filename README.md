@@ -6,6 +6,8 @@
 
 Esta guía documenta paso a paso cómo implementar un sistema de autenticación completo en Angular con componentes standalone, formularios reactivos y rutas protegidas.
 
+<img width="1318" height="767" alt="Screenshot 2025-10-27 001159" src="https://github.com/user-attachments/assets/bf39f926-cccf-4b65-861d-ed17ada393d7" />
+
 ---
 
 ## 📋 Tabla de Contenidos
