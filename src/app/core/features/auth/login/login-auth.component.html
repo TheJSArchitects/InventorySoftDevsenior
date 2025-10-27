@@ -1,0 +1,23 @@
+<div class="login-header">
+  <img
+    src="assets/images/3dicons-pumpkin-dynamic-color.png"
+    alt="Pumpkin logo"
+    width="120"
+    height="120"
+    loading="lazy"
+  />
+  <h1>Software de Inventarios</h1>
+  <p>Ingresa tus credenciales para acceder</p>
+</div>
+<section class="login-auth-form">
+  <form class="login-auth" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label for="username">Username:</label>
+    <input type="text" id="username" formControlName="username" placeholder="LuneskaDev" />
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" formControlName="password" placeholder="********" />
+
+    <button type="submit" [disabled]="loginForm.invalid">Ingresar</button>
+  </form>
+  <p>¿No tienes una cuenta? <a (click)="goToRegister()">Regístrate aquí</a></p>
+</section>

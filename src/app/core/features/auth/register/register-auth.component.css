@@ -1,0 +1,197 @@
+/* ========================== */
+/* login-auth.component.css     */
+/* Estructura: base, layout, formulario, encabezado, utilidades */
+/* Archivo de estilos para el componente de login. Comentarios en español. */
+/* ========================== */
+
+/* --------------------------
+  Base (ámbito del componente)
+  Usamos :host para que las fuentes y variables afecten sólo a este componente
+  y evitar que los estilos se propaguen fuera de su alcance.
+  -------------------------- */
+:host {
+  display: block;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+    Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Brand color palette (oranges) - tweak these to tune the look */
+  --brand: #ff6a00; /* primary orange */
+  --brand-600: #e65a00; /* darker */
+  --brand-700: #cc4a00; /* darkest */
+  --bg-dark: #111111;
+  --panel-bg: #151515;
+  --muted: #dfdfdf;
+}
+
+:host *,
+:host *::before,
+:host *::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------
+  Contenedor principal (layout)
+  Centra el formulario y controla la anchura máxima. Define el fondo
+  del panel, bordes y sombras para la tarjeta de autenticación.
+  -------------------------- */
+.register-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 360px; /* allows better display on larger screens */
+  border: 1px solid #1e1e1e;
+  padding: 1rem;
+  border-radius: 8px;
+  margin: 0.5rem auto; /* horizontally center */
+  background: var(--panel-bg);
+  box-shadow: 0 1px 4px rgba(16, 24, 40, 0.04);
+}
+
+.register-auth-form p {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: #ffffff;
+  text-align: center;
+}
+
+.register-auth-form p a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.register-auth-form p a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------
+  Controles del formulario (inputs, selects, textarea)
+  Ocupan el 100% del ancho y tienen estados de foco accesibles
+  (borde + halo naranja para visibilidad). */
+.register-auth-form input[type='text'],
+.register-auth-form input[type='password'],
+.register-auth-form input,
+.register-auth-form textarea,
+.register-auth-form select {
+  padding: 0.8rem;
+  margin-top: 5px;
+  font-size: 1rem;
+  width: 100%;
+  border: 1px solid #303030;
+  border-radius: 4px;
+  background: #242424;
+  transition: border-color 120ms ease-in-out, box-shadow 120ms ease-in-out;
+  color: #ffffff;
+}
+
+.register-auth-form input:focus,
+.register-auth-form textarea:focus,
+.register-auth-form select:focus {
+  outline: none;
+  border-color: var(--brand-700);
+  /* using rgb of --brand (255,106,0) for subtle glow */
+  box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.12);
+}
+
+/* --------------------------
+  Botón principal: estilos, hover y foco accesible
+  Usa la paleta de naranja definida en las variables CSS.
+  -------------------------- */
+.register-auth-form button {
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  background-color: var(--brand);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 60ms ease;
+  margin: 0 auto;
+  display: block;
+  margin-top: 12px;
+}
+
+.register-auth-form button:hover {
+  background-color: var(--brand-600);
+}
+
+.register-auth-form button:active {
+  transform: translateY(1px);
+}
+
+.register-auth-form button:focus {
+  outline: 3px solid rgba(255, 106, 0, 0.18);
+  outline-offset: 2px;
+}
+
+/* --------------------------
+  Encabezado (logo y títulos)
+  Contiene el logo de la aplicación y los textos centrados.
+  -------------------------- */
+.register-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.register-header img {
+  width: 100px;
+  height: 100px;
+  margin: 1.25rem 0 0.5rem 0;
+  object-fit: contain;
+  display: block;
+}
+
+.register-header h1 {
+  font-size: 1.6rem;
+  margin: 0.125rem 0 0 0;
+  color: #fff;
+}
+
+.register-header p {
+  margin: 0.4rem 0 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+}
+
+.register-auth label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  display: block;
+  color: #fff;
+}
+
+/* --------------------------
+  Utilidades y ajustes responsivos
+  Reglas para pantallas pequeñas y pequeños helpers de estilo.
+  -------------------------- */
+@media (max-width: 420px) {
+  .register-auth-form {
+    padding: 0.75rem;
+    margin: 1rem;
+  }
+
+  .register-header img {
+    width: 80px;
+    height: 80px;
+    margin-top: 1rem;
+  }
+}
+
+/* Helper: estilos para enlaces dentro del formulario (coherencia de color) */
+.register-auth-form a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.register-auth-form a:hover {
+  text-decoration: underline;
+}
+
+/* Fin del archivo */
